@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050505" />
+  <title>Ajahruddin — Web &amp; AI Builder | Full-Stack &amp; IoT Developer</title>
+  <meta
+    name="description"
+    content="Portfolio of Ajahruddin — Web &amp; AI Builder, Full-Stack &amp; IoT Developer, and Class 11 PCM student building live PWAs, Gemini-powered tools, and Arduino prototypes. Future Software Engineer aiming for Germany."
+  />
+  <meta property="og:title" content="Ajahruddin — Web &amp; AI Builder" />
+  <meta
+    property="og:description"
+    content="Turning ideas into live web apps, AI-powered tools, and IoT hardware prototypes."
+  />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <!-- Inline tiny favicon (monochrome A dot) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050505'/%3E%3Ccircle cx='32' cy='32' r='10' fill='%23f5f5f5'/%3E%3C/svg%3E"
+  />
+</head>
+<body class="is-loading">
+  <!-- Subtle tactile grain layer -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- A. Cinematic Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-dot" id="preloaderDot"></div>
+      <div class="preloader-wordmark" id="preloaderWordmark">
+        <span class="preloader-text" id="preloaderText"></span>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloaderBar"></div>
+      </div>
+      <div class="preloader-meta">
+        <span class="mono-label">INITIALIZING EXPERIENCE</span>
+        <span class="mono-label" id="preloaderPercent">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="nav-container">
+      <a href="#hero" class="brand-mark" id="navBrand" aria-label="Ajahruddin Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">AJAHRUDDIN</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Stack</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#game" class="nav-link">Play</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu-links" aria-label="Mobile Navigation">
+      <a href="#about" class="mobile-nav-link"><span class="mono-idx">01</span> About</a>
+      <a href="#skills" class="mobile-nav-link"><span class="mono-idx">02</span> Stack</a>
+      <a href="#services" class="mobile-nav-link"><span class="mono-idx">03</span> Services</a>
+      <a href="#projects" class="mobile-nav-link"><span class="mono-idx">04</span> Projects</a>
+      <a href="#game" class="mobile-nav-link"><span class="mono-idx">05</span> Break It</a>
+      <a href="#contact" class="mobile-nav-link"><span class="mono-idx">06</span> Contact</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <a href="https://github.com/ajahruddin921" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a href="https://www.instagram.com/ajahruddin912?gwpx=MXJnaHgwMHlzZmdwbg==" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- B. Hero Section — Interactive Particle Portrait -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- Subtle architectural hairline grid background -->
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <!-- Interactive Particle Portrait Stage (Upper focal area on mobile, right side on desktop) -->
+      <div class="hero-canvas-wrap" id="heroCanvasWrap">
+        <img
+          src="portrait.jpg"
+          alt=""
+          id="portraitUnderlay"
+          class="portrait-underlay"
+          aria-hidden="true"
+          decoding="async"
+        />
+        <canvas id="particleCanvas" aria-label="Interactive monochrome particle portrait of Ajahruddin"></canvas>
+        <div class="hero-canvas-vignette" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="hero-badge hero-reveal">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Class 11 PCM &bull; Future Software Engineer (Germany)</span>
+          </div>
+
+          <h1 class="hero-title hero-reveal" id="heroTitle">
+            AJAHRUDDIN
+          </h1>
+
+          <p class="hero-subtitle hero-reveal">
+            Web &amp; AI Builder &mdash; Turning Ideas into Live Products
+          </p>
+
+          <p class="hero-role hero-reveal">
+            Web &amp; AI Builder &nbsp;|&nbsp; Full-Stack &amp; IoT Developer
+          </p>
+
+          <div class="hero-actions hero-reveal">
+            <a href="#projects" class="btn btn-primary btn-hero-glow magnetic" id="heroViewProjectsBtn">
+              <span>View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary magnetic" id="heroLetsTalkBtn">
+              <span>Let's Talk</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-bottom-bar hero-reveal">
+          <div class="hero-interaction-hint">
+            <span class="hint-ring" aria-hidden="true"></span>
+            <span class="mono-label">MOVE CURSOR / TOUCH PORTRAIT &bull; SCROLL TO DISPERSE</span>
+          </div>
+          <a href="#about" class="scroll-indicator" aria-label="Scroll to About section">
+            <span class="mono-label">SCROLL</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. About & Vision Strip -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-label reveal-up">
+          <span class="mono-idx">01</span>
+          <span class="mono-label">ABOUT &amp; VISION</span>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-lead reveal-up">
+            <h2 class="section-heading">
+              Building real products at the intersection of
+              <span class="text-silver">web systems, AI, and hardware.</span>
+            </h2>
+          </div>
+
+          <div class="about-copy reveal-up">
+            <p class="body-lg">
+              I'm <strong>Ajahruddin</strong>, a Class 11 PCM student (85% in Class 10) focused on
+              shipping real-world software &mdash; not just tutorials. From full-stack Progressive Web
+              Apps and Gemini-powered AI tools to working Arduino &amp; IoT prototypes, I turn ideas
+              into fast, live products built on modern edge infrastructure.
+            </p>
+            <p class="body-md text-muted">
+              My long-term roadmap is clear: pursuing <strong>Software Engineering / IT Ausbildung in Germany</strong>
+              after Class 12. Alongside coding, I create concise AI &amp; tech review reels and practical
+              tutorials across Instagram and Facebook to help others build smarter.
+            </p>
+          </div>
+        </div>
+
+        <!-- Minimal editorial metrics strip -->
+        <div class="vision-metrics reveal-up">
+          <div class="metric-cell">
+            <span class="metric-value">85%</span>
+            <span class="metric-label">Class 10 Score &bull; Now Class 11 PCM</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">4+</span>
+            <span class="metric-label">Shipped Web, AI &amp; Hardware Builds</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">DE</span>
+            <span class="metric-label">Target: Software Eng. / IT Ausbildung, Germany</span>
+          </div>
+          <div class="metric-cell">
+            <span class="metric-value">REELS</span>
+            <span class="metric-label">AI &amp; Tech Content on Instagram &amp; Facebook</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. Infinite Skills Marquee -->
+    <section class="section skills-section" id="skills" aria-label="Technical Skills">
+      <div class="container">
+        <div class="section-header-inline reveal-up">
+          <div class="section-label">
+            <span class="mono-idx">02</span>
+            <span class="mono-label">TOOLKIT &amp; TECHNOLOGIES</span>
+          </div>
+          <p class="mono-label text-muted">ZERO-FLUFF PRODUCTION STACK</p>
+        </div>
+      </div>
+
+      <div class="marquee-shell" aria-label="Scrolling list of technical skills">
+        <!-- Row 1 (Left) -->
+        <div class="marquee-row" data-direction="left">
+          <div class="marquee-track track-slow-left">
+            <div class="marquee-group">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">CSS3</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Cloudflare Pages</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Cloudflare Workers</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="skill-pill">HTML5</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">CSS3</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">JavaScript</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Cloudflare Pages</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Cloudflare Workers</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 (Right) -->
+        <div class="marquee-row" data-direction="right">
+          <div class="marquee-track track-mid-right">
+            <div class="marquee-group">
+              <span class="skill-pill skill-pill-bright">Firebase</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Gemini API</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">PWA</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Arduino Uno</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="skill-pill skill-pill-bright">Firebase</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">GitHub</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Gemini API</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">PWA</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">Arduino Uno</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3 (Left) -->
+        <div class="marquee-row" data-direction="left">
+          <div class="marquee-track track-fast-left">
+            <div class="marquee-group">
+              <span class="skill-pill">IoT Sensors</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">DaVinci Resolve</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Kapwing</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">UI/UX Design</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Tech Content Creation</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="skill-pill">IoT Sensors</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">DaVinci Resolve</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Kapwing</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill skill-pill-bright">UI/UX Design</span>
+              <span class="skill-sep">&bull;</span>
+              <span class="skill-pill">Tech Content Creation</span>
+              <span class="skill-sep">&bull;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- E. Interactive Services Accordion ("What I Can Do") -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <div class="section-label">
+              <span class="mono-idx">03</span>
+              <span class="mono-label">CAPABILITIES</span>
+            </div>
+            <h2 class="section-heading">What I Can Do</h2>
+          </div>
+          <p class="body-md text-muted header-aside">
+            Focused engineering and creative execution across web software, applied AI,
+            physical prototyping, and short-form technical media.
+          </p>
+        </div>
+
+        <div class="accordion-list reveal-up" id="servicesAccordion">
+          <!-- Item 01 -->
+          <div class="accordion-item is-open">
+            <button
+              class="accordion-trigger"
+              type="button"
+              id="serviceBtn01"
+              aria-expanded="true"
+              aria-controls="servicePanel01"
+            >
+              <span class="acc-num mono-idx">01</span>
+              <span class="acc-title">Full-Stack Web Apps &amp; PWAs</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="servicePanel01" role="region" aria-labelledby="serviceBtn01">
+              <div class="accordion-panel-inner">
+                <p class="acc-desc">
+                  Fast, responsive web applications deployed on Cloudflare Pages/Workers with Firebase sync.
+                </p>
+                <div class="acc-tags">
+                  <span>Cloudflare Pages</span>
+                  <span>Workers API</span>
+                  <span>Firebase Sync</span>
+                  <span>Offline-First PWA</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 02 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-trigger"
+              type="button"
+              id="serviceBtn02"
+              aria-expanded="false"
+              aria-controls="servicePanel02"
+            >
+              <span class="acc-num mono-idx">02</span>
+              <span class="acc-title">AI-Powered Tools</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="servicePanel02" role="region" aria-labelledby="serviceBtn02">
+              <div class="accordion-panel-inner">
+                <p class="acc-desc">
+                  Integrating Gemini API and smart automation into practical, everyday web products.
+                </p>
+                <div class="acc-tags">
+                  <span>Gemini API</span>
+                  <span>Prompt Systems</span>
+                  <span>AI Dashboards</span>
+                  <span>Smart Automation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 03 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-trigger"
+              type="button"
+              id="serviceBtn03"
+              aria-expanded="false"
+              aria-controls="servicePanel03"
+            >
+              <span class="acc-num mono-idx">03</span>
+              <span class="acc-title">Business &amp; Café Websites</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="servicePanel03" role="region" aria-labelledby="serviceBtn03">
+              <div class="accordion-panel-inner">
+                <p class="acc-desc">
+                  Custom digital ordering systems with QR &amp; UPI payment flows.
+                </p>
+                <div class="acc-tags">
+                  <span>Digital Menus</span>
+                  <span>QR Ordering</span>
+                  <span>UPI Flows</span>
+                  <span>Mobile-First UX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 04 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-trigger"
+              type="button"
+              id="serviceBtn04"
+              aria-expanded="false"
+              aria-controls="servicePanel04"
+            >
+              <span class="acc-num mono-idx">04</span>
+              <span class="acc-title">Arduino &amp; DIY IoT Prototyping</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="servicePanel04" role="region" aria-labelledby="serviceBtn04">
+              <div class="accordion-panel-inner">
+                <p class="acc-desc">
+                  Hardware models using Arduino Uno, IR/color sensors, motors, servos, and LCD displays.
+                </p>
+                <div class="acc-tags">
+                  <span>Arduino Uno</span>
+                  <span>IR &amp; Color Sensors</span>
+                  <span>Servos &amp; Motors</span>
+                  <span>LCD Readouts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 05 -->
+          <div class="accordion-item">
+            <button
+              class="accordion-trigger"
+              type="button"
+              id="serviceBtn05"
+              aria-expanded="false"
+              aria-controls="servicePanel05"
+            >
+              <span class="acc-num mono-idx">05</span>
+              <span class="acc-title">Tech Reels &amp; Video Editing</span>
+              <span class="acc-icon" aria-hidden="true"></span>
+            </button>
+            <div class="accordion-panel" id="servicePanel05" role="region" aria-labelledby="serviceBtn05">
+              <div class="accordion-panel-inner">
+                <p class="acc-desc">
+                  High-retention AI &amp; tech review videos edited in DaVinci Resolve and Kapwing.
+                </p>
+                <div class="acc-tags">
+                  <span>DaVinci Resolve</span>
+                  <span>Kapwing</span>
+                  <span>AI Reviews</span>
+                  <span>Short-Form Pacing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- F. Featured Projects Showcase -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <div class="section-label">
+              <span class="mono-idx">04</span>
+              <span class="mono-label">SELECTED WORK</span>
+            </div>
+            <h2 class="section-heading">Featured Projects</h2>
+          </div>
+          <p class="body-md text-muted header-aside">
+            Real web applications, AI utilities, and working hardware builds designed,
+            engineered, and shipped end to end.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: DimagRush -->
+          <article class="project-card spotlight-card reveal-up" data-project="dimagrush">
+            <div class="project-mockup mockup-dimagrush" aria-hidden="true">
+              <div class="mock-topbar">
+                <span class="mock-brand">DimagRush</span>
+                <span class="mock-chip">STREAK 14D</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-xp-row">
+                  <div>
+                    <div class="mock-label">DAILY XP</div>
+                    <div class="mock-big">2,480</div>
+                  </div>
+                  <div class="mock-ring"><span>86%</span></div>
+                </div>
+                <div class="mock-tracks">
+                  <span class="track-pill active">PCM</span>
+                  <span class="track-pill">PCB</span>
+                  <span class="track-pill">GOVT</span>
+                  <span class="track-pill">LANG</span>
+                </div>
+                <div class="mock-progress-bar">
+                  <div class="mock-progress-fill" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-meta">
+              <div class="project-index-row">
+                <span class="mono-idx">01 / LIVE PWA</span>
+                <span class="status-live"><i aria-hidden="true"></i> LIVE</span>
+              </div>
+              <h3 class="project-title">DimagRush</h3>
+              <p class="project-desc">
+                Dark glassmorphic study &amp; quiz PWA featuring PCM/PCB/Govt/Lang tracks,
+                daily streaks, XP system, Firebase sync, and Gemini API integration.
+              </p>
+              <div class="project-tags">
+                <span>PWA</span>
+                <span>Firebase</span>
+                <span>Gemini API</span>
+                <span>Cloudflare Workers</span>
+              </div>
+              <div class="project-actions">
+                <a
+                  href="https://dimagrushai.ajahruddinbhai3.workers.dev/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                  id="projectDimagRushLive"
+                >
+                  <span>Live Demo</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3.5 12.5L12.5 3.5M12.5 3.5H5.5M12.5 3.5V10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-sm open-modal-btn"
+                  data-project="dimagrush"
+                >
+                  Case Notes
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: FinSight AI -->
+          <article class="project-card spotlight-card reveal-up" data-project="finsight">
+            <div class="project-mockup mockup-finsight" aria-hidden="true">
+              <div class="mock-topbar">
+                <span class="mock-brand">FinSight AI</span>
+                <span class="mock-chip">SCORE 88/100</span>
+              </div>
+              <div class="mock-body">
+                <div class="mock-stat-split">
+                  <div>
+                    <div class="mock-label">HEALTH SCORE</div>
+                    <div class="mock-big">Optimal</div>
+                  </div>
+                  <div class="mock-right">
+                    <div class="mock-label">FORECAST</div>
+                    <div class="mock-forecast">+14.2%</div>
+                  </div>
+                </div>
+                <div class="mock-bars">
+                  <span style="height: 40%"></span>
+                  <span style="height: 62%"></span>
+                  <span style="height: 50%"></span>
+                  <span style="height: 78%"></span>
+                  <span style="height: 66%"></span>
+                  <span style="height: 92%" class="active"></span>
+                  <span style="height: 84%"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-meta">
+              <div class="project-index-row">
+                <span class="mono-idx">02 / FINTECH AI</span>
+                <span class="mono-label text-muted">CLOUDFLARE WORKER</span>
+              </div>
+              <h3 class="project-title">FinSight AI <span class="title-sub">(AI Paisa Saathi)</span></h3>
+              <p class="project-desc">
+                Liquid-glass AI expense management &amp; analytics dashboard with budget tracking,
+                AI Health Score, next-month forecast, and Cloudflare Worker backend.
+              </p>
+              <div class="project-tags">
+                <span>AI Analytics</span>
+                <span>Cloudflare Workers</span>
+                <span>Glassmorphism</span>
+                <span>JavaScript</span>
+              </div>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm open-modal-btn"
+                  data-project="finsight"
+                  id="projectFinSightDetails"
+                >
+                  <span>View Architecture</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Feeling World -->
+          <article class="project-card spotlight-card reveal-up" data-project="feelingworld">
+            <div class="project-mockup mockup-cafe" aria-hidden="true">
+              <div class="mock-topbar">
+                <span class="mock-brand">Feeling World</span>
+                <span class="mock-chip">TABLE 04</span>
+              </div>
+              <div class="mock-body cafe-body">
+                <div class="cafe-items">
+                  <div class="cafe-row"><span>Cold Brew Tonic</span><span>&#8377;180</span></div>
+                  <div class="cafe-row"><span>Paneer Melt Toast</span><span>&#8377;220</span></div>
+                  <div class="cafe-row total"><span>Total &bull; UPI / QR</span><span>&#8377;400</span></div>
+                </div>
+                <div class="cafe-qr" aria-hidden="true">
+                  <div class="qr-grid">
+                    <span></span><span></span><span></span><span></span>
+                    <span></span><span class="blank"></span><span></span><span></span>
+                    <span></span><span></span><span class="blank"></span><span></span>
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="mock-label" style="margin-top:6px;text-align:center;">SCAN UPI</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-meta">
+              <div class="project-index-row">
+                <span class="mono-idx">03 / WEB COMMERCE</span>
+                <span class="mono-label text-muted">CLOUDFLARE PAGES</span>
+              </div>
+              <h3 class="project-title">Feeling World</h3>
+              <p class="project-desc">
+                Modern café ordering web application featuring seamless QR &amp; UPI payment
+                integration, deployed on Cloudflare Pages.
+              </p>
+              <div class="project-tags">
+                <span>QR Ordering</span>
+                <span>UPI Payments</span>
+                <span>Cloudflare Pages</span>
+                <span>UI/UX</span>
+              </div>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm open-modal-btn"
+                  data-project="feelingworld"
+                  id="projectFeelingWorldDetails"
+                >
+                  <span>View Flow &amp; Notes</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Swadeshi -->
+          <article class="project-card spotlight-card reveal-up" data-project="swadeshi">
+            <div class="project-mockup mockup-hardware">
+              <img
+                src="assets/img/swadeshi.jpg"
+                alt="Arduino Uno IoT prototype representing Swadeshi hardware build"
+                decoding="async"
+              />
+              <div class="hardware-overlay" aria-hidden="true">
+                <span class="mock-chip">ARDUINO UNO &bull; 16x2 LCD</span>
+              </div>
+            </div>
+
+            <div class="project-meta">
+              <div class="project-index-row">
+                <span class="mono-idx">04 / HARDWARE &amp; IOT</span>
+                <span class="mono-label text-muted">PROTOTYPE</span>
+              </div>
+              <h3 class="project-title">Swadeshi: From Local to Global</h3>
+              <p class="project-desc">
+                Working hardware/IoT prototype built with Arduino Uno, IR &amp; color sensors,
+                DC geared motors, micro servos, and LCD display.
+              </p>
+              <div class="project-tags">
+                <span>Arduino Uno</span>
+                <span>IR &amp; Color Sensors</span>
+                <span>Micro Servos</span>
+                <span>LCD Display</span>
+              </div>
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm open-modal-btn"
+                  data-project="swadeshi"
+                  id="projectSwadeshiDetails"
+                >
+                  <span>Hardware Specs</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. Playable Mini-Game ("Break It If You Can") -->
+    <section class="section game-section" id="game">
+      <div class="container">
+        <div class="section-header-split reveal-up">
+          <div>
+            <div class="section-label">
+              <span class="mono-idx">05</span>
+              <span class="mono-label">INTERACTIVE ARCADE</span>
+            </div>
+            <h2 class="section-heading">Break It If You Can</h2>
+          </div>
+          <p class="body-md text-muted header-aside">
+            A retro Brick Breaker embedded right inside the portfolio. Smash every brick
+            spelling <strong>CODE THAT SHIPS</strong> using mouse, arrow keys, or touch drag.
+          </p>
+        </div>
+
+        <div class="game-shell reveal-up">
+          <div class="game-hud">
+            <div class="hud-stats">
+              <div class="hud-stat">
+                <span class="mono-label text-muted">SCORE</span>
+                <span class="hud-value" id="gameScore">0000</span>
+              </div>
+              <div class="hud-stat">
+                <span class="mono-label text-muted">BEST</span>
+                <span class="hud-value" id="gameBest">0000</span>
+              </div>
+              <div class="hud-stat">
+                <span class="mono-label text-muted">BRICKS</span>
+                <span class="hud-value" id="gameBricks">00</span>
+              </div>
+              <div class="hud-stat">
+                <span class="mono-label text-muted">LIVES</span>
+                <span class="hud-lives" id="gameLives" aria-label="Lives remaining">
+                  <span></span><span></span><span></span>
+                </span>
+              </div>
+            </div>
+
+            <div class="hud-controls">
+              <button type="button" class="btn btn-primary btn-sm" id="gameStartBtn">
+                Start Game
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="gameRestartBtn">
+                Restart
+              </button>
+            </div>
+          </div>
+
+          <div class="game-canvas-frame" id="gameCanvasFrame">
+            <canvas
+              id="brickCanvas"
+              aria-label="Brick Breaker game spelling CODE THAT SHIPS"
+            ></canvas>
+            <div class="game-overlay" id="gameOverlay">
+              <p class="mono-label text-muted" id="gameOverlayLabel">READY</p>
+              <h3 class="game-overlay-title" id="gameOverlayTitle">CODE THAT SHIPS</h3>
+              <p class="game-overlay-sub" id="gameOverlaySub">
+                Mouse &bull; Arrow Keys &bull; Touch Drag
+              </p>
+              <button type="button" class="btn btn-primary" id="gameOverlayBtn">
+                Launch Ball
+              </button>
+            </div>
+          </div>
+
+          <div class="game-footer-hint">
+            <span class="mono-label text-muted">CONTROLS: ← / → OR A / D &bull; MOVE MOUSE &bull; TOUCH &amp; DRAG</span>
+            <span class="mono-label text-muted" id="gameStatusText">PRESS START TO PLAY</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. Modern Contact Section & Footer -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal-up">
+          <div class="section-label">
+            <span class="mono-idx">06</span>
+            <span class="mono-label">CONTACT</span>
+          </div>
+
+          <h2 class="contact-heading">
+            Let's Build<br />Something Real.
+          </h2>
+
+          <p class="body-lg contact-sub">
+            Open to freelance web &amp; café builds, AI product collaborations, hardware experiments,
+            and software engineering opportunities as I prepare for Germany.
+          </p>
+
+          <div class="contact-email-row">
+            <div class="email-display" id="emailAddress">ajjubhaibhonu@gmail.com</div>
+            <button type="button" class="btn btn-primary magnetic" id="copyEmailBtn">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.4"/>
+                <path d="M10.5 5.5V4C10.5 3.17157 9.82843 2.5 9 2.5H4C3.17157 2.5 2.5 3.17157 2.5 4V9C2.5 9.82843 3.17157 10.5 4 10.5H5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+              <span>Copy Email</span>
+            </button>
+            <a href="mailto:ajjubhaibhonu@gmail.com" class="btn btn-secondary" id="directMailBtn">
+              Open Mail
+            </a>
+          </div>
+
+          <div class="social-row">
+            <a
+              href="https://github.com/ajahruddin921"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              id="githubLink"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+              </svg>
+              <span>GitHub</span>
+              <span class="social-handle">@ajahruddin921 ↗</span>
+            </a>
+
+            <a
+              href="https://www.instagram.com/ajahruddin912?gwpx=MXJnaHgwMHlzZmdwbg=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              id="instagramLink"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5"/>
+                <circle cx="12" cy="12" r="4.5"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+              </svg>
+              <span>Instagram</span>
+              <span class="social-handle">@ajahruddin912 ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Ajahruddin. Built with precision.</p>
+      <a href="#hero" class="back-to-top mono-label">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- Project Case Notes Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-eyebrow mono-label" id="modalEyebrow">PROJECT NOTES</div>
+      <h3 class="modal-title" id="modalTitle">Project Title</h3>
+      <p class="modal-summary" id="modalSummary"></p>
+      <div class="modal-highlights" id="modalHighlights"></div>
+      <div class="modal-tags" id="modalTags"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastMessage">Email Copied!</span>
+  </div>
+
+  <!-- GSAP & ScrollTrigger (CDN with automatic graceful fallback in main.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Modular Application Scripts -->
+  <script src="assets/js/preloader.js" defer></script>
+  <script src="assets/js/particles.js" defer></script>
+  <script src="assets/js/game.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
